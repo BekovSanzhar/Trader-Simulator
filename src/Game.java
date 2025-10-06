@@ -1,12 +1,28 @@
 import Enums.Events;
 
+import java.util.Random;
+
 public class Game {
     private Event event;
     private Wagon wagon;
+    private Random random;
 
     public Game() {
         this.event = new Event(Events.ORDINARYDAY);
         this.wagon = new Wagon(100, 0, 5);
+        this.random = new Random();
+    }
+
+    public Events rollEvent() {
+        Events[] events = Events.values();
+        int index = random.nextInt(events.length);
+        return events[index];
+    }
+
+    public void applyRandomEvent() {
+        Events event = rollEvent();
+        System.out.println("Событие дня: " + event);
+        applyEvent(event);
     }
 
     public void applyEvent(Events event) {
@@ -20,11 +36,12 @@ public class Game {
             case MET_LOCAL -> metLocal();
             case HIGHWAYMEN -> highwaymen();
             case PRODUCT_GONE -> productGone();
-            default -> {}
+            default -> {
+            }
         }
     }
 
-    private void ordinaryDay(){
+    private void ordinaryDay() {
         System.out.println("Обычный день. Телега едет без происшествий. Скорость: " + this.wagon.speed);
     }
 

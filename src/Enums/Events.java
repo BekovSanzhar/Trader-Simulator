@@ -8,5 +8,6 @@ public enum Events {
     MET_LOCAL,
     HIGHWAYMEN,
     ROADSIDE_INN,
-    ORDINARYDAY, PRODUCT_GONE
+    ORDINARYDAY,
+    PRODUCT_GONE
 }

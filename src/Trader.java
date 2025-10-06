@@ -26,7 +26,6 @@ public class Trader {
         while (canTrade()) {
             this.pickRandomCity();
             this.pickRandomDistance();
-            this.pickRandomProduct();
             this.buyProduct();
         }
 
@@ -34,6 +33,7 @@ public class Trader {
     }
 
     private boolean canTrade() {
+        this.pickRandomProduct();
         double estimatedPrice = this.BASE_PRICE + this.random.nextInt(100);
         double estimatedWeight = this.product.getWeight();
         double freeSpace = this.wagon.getCapacity() - this.wagon.getCurrentWeight();
